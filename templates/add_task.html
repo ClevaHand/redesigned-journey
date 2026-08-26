@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Task
+{% endblock %}
+
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="form-header">
+
+        <p class="eyebrow">
+            NEW ASSIGNMENT
+        </p>
+
+        <h1>
+            Add a Task
+        </h1>
+
+        <p>
+            Create a new assignment and keep track of your deadline.
+        </p>
+
+    </div>
+
+
+    <form method="POST" class="task-form">
+
+        <label for="title">
+            Assignment Title
+        </label>
+
+        <input
+            id="title"
+            type="text"
+            name="title"
+            placeholder="e.g. Python Flask Project"
+            required
+        >
+
+
+        <label for="description">
+            Description
+        </label>
+
+        <textarea
+            id="description"
+            name="description"
+            rows="5"
+            placeholder="Describe the assignment..."
+        ></textarea>
+
+
+        <label for="due_date">
+            Due Date
+        </label>
+
+        <input
+            id="due_date"
+            type="date"
+            name="due_date"
+        >
+
+
+        <label for="priority">
+            Priority
+        </label>
+
+        <select id="priority" name="priority">
+
+            <option value="Low">
+                Low
+            </option>
+
+            <option value="Medium" selected>
+                Medium
+            </option>
+
+            <option value="High">
+                High
+            </option>
+
+        </select>
+
+
+        <div class="form-actions">
+
+            <a
+                href="{{ url_for('index') }}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Save Assignment
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

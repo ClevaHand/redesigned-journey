@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <div>
+        <p class="eyebrow">STUDENT DASHBOARD</p>
+
+        <h1>
+            Stay organized.
+            <span>Stay ahead.</span>
+        </h1>
+
+        <p class="hero-text">
+            Manage assignments, track deadlines,
+            and keep your school work under control.
+        </p>
+    </div>
+
+    <a href="{{ url_for('add_task') }}" class="btn btn-primary">
+        + New Assignment
+    </a>
+
+</section>
+
+
+<section class="stats">
+
+    <div class="stat-card">
+
+        <p>Total Tasks</p>
+
+        <h2>{{ total_tasks }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <p>Pending</p>
+
+        <h2>{{ pending_tasks }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <p>Completed</p>
+
+        <h2>{{ completed_tasks }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <p>High Priority</p>
+
+        <h2>{{ high_priority }}</h2>
+
+    </div>
+
+</section>
+
+
+<section class="toolbar">
+
+    <form method="GET" action="{{ url_for('index') }}">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search tasks..."
+            value="{{ search }}"
+        >
+
+
+        <select name="status">
+
+            <option
+                value="All"
+                {% if status == "All" %}selected{% endif %}
+            >
+                All
+            </option>
+
+            <option
+                value="Pending"
+                {% if status == "Pending" %}selected{% endif %}
+            >
+                Pending
+            </option>
+
+            <option
+                value="Completed"
+                {% if status == "Completed" %}selected{% endif %}
+            >
+                Completed
+            </option>
+
+        </select>
+
+
+        <button class="btn btn-secondary" type="submit">
+            Filter
+        </button>
+
+    </form>
+
+</section>
+
+
+<section class="tasks-section">
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="eyebrow">
+                ASSIGNMENTS
+            </p>
+
+            <h2>
+                Your Tasks
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    {% if tasks %}
+
+        <div class="task-grid">
+
+            {% for task in tasks %}
+
+                <article class="task-card
+                    {% if task['status'] == 'Completed' %}
+                        completed
+                    {% endif %}
+                ">
+
+                    <div class="task-top">
+
+                        <span class="priority {{ task['priority']|lower }}">
+                            {{ task['priority'] }}
+                        </span>
+
+                        <span class="status {{ task['status']|lower }}">
+                            {{ task['status'] }}
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        {{ task['title'] }}
+                    </h3>
+
+
+                    {% if task['description'] %}
+
+                        <p class="description">
+                            {{ task['description'] }}
+                        </p>
+
+                    {% else %}
+
+                        <p class="description muted">
+                            No description provided.
+                        </p>
+
+                    {% endif %}
+
+
+                    <div class="task-meta">
+
+                        <span>
+                            📅
+                            {% if task['due_date'] %}
+                                {{ task['due_date'] }}
+                            {% else %}
+                                No due date
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+
+                    <div class="task-actions">
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('complete_task', task_id=task['id']) }}"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-small btn-success"
+                            >
+                                {% if task['status'] == 'Pending' %}
+                                    ✓ Complete
+                                {% else %}
+                                    ↩ Reopen
+                                {% endif %}
+                            </button>
+
+                        </form>
+
+
+                        <a
+                            href="{{ url_for('edit_task', task_id=task['id']) }}"
+                            class="btn btn-small btn-secondary"
+                        >
+                            Edit
+                        </a>
+
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_task', task_id=task['id']) }}"
+                            onsubmit="return confirm('Delete this task?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-small btn-danger"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>
+                No tasks found
+            </h3>
+
+            <p>
+                Start by adding your first assignment.
+            </p>
+
+            <a
+                href="{{ url_for('add_task') }}"
+                class="btn btn-primary"
+            >
+                + Add Assignment
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
